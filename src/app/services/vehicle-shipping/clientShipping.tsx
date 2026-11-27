@@ -645,18 +645,18 @@ export default function VehicleShipping() {
               {/* Right CTAs */}
               <div className="flex flex-col sm:flex-row items-center gap-3 flex-shrink-0">
                 <a
-                  href="#"
+                  href="/get-a-quote"
                   className="inline-flex items-center gap-2 bg-(--lime-500) hover:bg-(--lime-600) text-white font-semibold px-5 py-3 rounded-full text-sm transition-colors group"
                 >
                   Get a Free Quote
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </a>
                 <a
-                  href="tel:18001234567"
+                  href="tel:9694666677"
                   className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-medium px-5 py-3 rounded-full text-sm transition-colors"
                 >
                   <Phone className="w-4 h-4" />
-                  Call 1800 123 4567
+                  Call 9694666677
                 </a>
               </div>
             </div>

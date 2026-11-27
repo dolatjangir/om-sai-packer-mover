@@ -369,10 +369,10 @@ export default function FAQPage() {
               </div>
               <div>
                 <a
-                  href="tel:18001234567"
+                  href="tel:9694666677"
                   className="text-white font-bold text-lg block"
                 >
-                  1800 123 4567
+                  9694666677
                 </a>
                 <p className="text-(--blue-300) text-xs">
                   Mon - Sun (8:00 AM - 8:00 PM)
@@ -386,10 +386,10 @@ export default function FAQPage() {
               </div>
               <div>
                 <a
-                  href="mailto:support@moveeasy.com"
+                  href="mailto:omsaipackersandmovers@gmail.com"
                   className="text-white font-bold text-sm block"
                 >
-                  support@moveeasy.com
+                  omsaipackersandmovers@gmail.com
                 </a>
                 <p className="text-(--blue-300) text-xs">
                   We reply within 15 minutes

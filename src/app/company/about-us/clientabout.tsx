@@ -729,7 +729,7 @@ export default function AboutUsPage() {
               <div className="flex items-center justify-center md:justify-end gap-2 mb-2">
                 <Phone size={18} style={{ color: colors.accent }} />
                 <span className="text-xl font-bold text-white">
-                  9314630634
+                  9694666677
                 </span>
               </div>
               <div className="flex items-center justify-center md:justify-end gap-2">
@@ -738,7 +738,7 @@ export default function AboutUsPage() {
                   className="text-sm"
                   style={{ color: "rgba(255,255,255,0.8)" }}
                 >
-                  info@omsaipackersmovers.com
+                  omsaipackersandmovers@gmail.com
                 </span>
               </div>
             </motion.div>

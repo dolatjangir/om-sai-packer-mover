@@ -289,7 +289,7 @@ export default function WhatsAppChatbot() {
   };
 
   const openWhatsApp = () => {
-    const phone = "15551234567"
+    const phone = "9694666677"
     const message = encodeURIComponent("Hi! I chatted with your AI assistant and have some questions about my move.")
     window.open(`https://wa.me/${phone}?text=${message}`, '_blank')
   }
@@ -486,7 +486,7 @@ export default function WhatsAppChatbot() {
                             <label className="text-[11px] font-medium text-gray-700 block mb-1">Phone *</label>
                             <input
                               type="tel"
-                              placeholder="+91 00000 00000"
+                              placeholder="+91 9694666677"
                               value={phone}
                               onChange={(e) => setPhone(e.target.value)}
                               className="w-full p-2.5 border border-gray-200 text-gray-700 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-[#0066cc]/20 focus:border-[#0066cc] transition-all bg-gray-50"

@@ -461,13 +461,13 @@ export default function WhyChooseUs() {
               <div className="flex items-center justify-center lg:justify-end gap-2 mb-1">
                 <Phone className="w-4 h-4 text-white" />
                 <a
-                  href="tel:18001234567"
+                  href="tel:9694666677"
                   className="text-white font-bold text-xl lg:text-2xl hover:text-[var(--blue-900)] transition-colors"
                 >
-                  1800 123 4567
+                  9694666677
                 </a>
               </div>
-              <p className="text-white/80 text-sm">support@moveeasy.com</p>
+              <p className="text-white/80 text-sm">omsaipackersandmovers@gmail.com</p>
             </div>
           </div>
         </div>

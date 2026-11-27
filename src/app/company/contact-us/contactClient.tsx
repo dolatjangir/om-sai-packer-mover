@@ -433,10 +433,10 @@ export default function ContactUs() {
                       Call Us
                     </p>
                     <a
-                      href="tel:18001234567"
+                      href="tel:  9694666677"
                       className="text-[var(--blue-900)] font-bold text-lg hover:text-[var(--blue-700)] transition-colors"
                     >
-                      1800 123 4567
+                      9694666677
                     </a>
                     <p className="text-[var(--gray-500)] text-xs mt-0.5">
                       Mon - Sun (8:00 AM - 8:00 PM)
@@ -453,10 +453,10 @@ export default function ContactUs() {
                       WhatsApp Us
                     </p>
                     <a
-                      href="https://wa.me/9876543210"
+                      href="https://wa.me/9694666677"
                       className="text-[var(--blue-900)] font-bold text-lg hover:text-[var(--blue-700)] transition-colors"
                     >
-                      98765 43210
+                       9694666677
                     </a>
                     <p className="text-[var(--gray-500)] text-xs mt-0.5">
                       Chat with us on WhatsApp
@@ -473,13 +473,13 @@ export default function ContactUs() {
                       Email Us
                     </p>
                     <a
-                      href="mailto:support@moveeasy.com"
+                      href="mailto:omsaipackersandmovers@gmail.com"
                       className="text-[var(--blue-900)] font-bold text-lg hover:text-[var(--blue-700)] transition-colors"
                     >
-                      support@moveeasy.com
+                      omsaipackersandmovers@gmail.com
                     </a>
                     <p className="text-[var(--gray-500)] text-xs mt-0.5">
-                      We reply within 15 minutes
+                      We reply within 24 hours
                     </p>
                   </div>
                 </div>
@@ -493,10 +493,10 @@ export default function ContactUs() {
                       Our Office
                     </p>
                     <p className="text-[var(--blue-900)] font-semibold text-sm">
-                      123, MoveEasy Tower, Transport Nagar,
+                      shop No.5, chitrakoot Pani ki Tanki,
                     </p>
                     <p className="text-[var(--blue-900)] font-semibold text-sm">
-                      Jaipur, Rajasthan - 302018
+                      Karni Vihar Police Thana,Main 200ft. bypass, Ajmer Road Jaipur, Rajasthan
                     </p>
                     <p className="text-[var(--gray-500)] text-xs mt-0.5">
                       Visit us anytime
@@ -548,29 +548,28 @@ export default function ContactUs() {
                 </div>
               </div>
 
-              <div className="map-right-area lg:col-span-2 relative bg-[var(--gray-100)] min-h-[300px] lg:min-h-[400px]">
-                <iframe
-                  src="https://www.openstreetmap.org/export/embed.html?bbox=75.78%2C26.87%2C75.82%2C26.91&layer=mapnik&marker=26.89%2C75.80"
-                  className="absolute inset-0 w-full h-full border-0"
-                  title="MoveEasy Office Location"
-                />
-                <div className="absolute top-4 right-4 bg-white rounded-xl shadow-lg p-4 max-w-[220px]">
-                  <div className="flex items-start gap-2">
-                    <div className="w-8 h-8 bg-[var(--blue-900)] rounded-full flex items-center justify-center flex-shrink-0">
-                      <MapPin className="w-4 h-4 text-[var(--lime-400)]" />
-                    </div>
-                    <div>
-                      <p className="text-[var(--blue-900)] font-bold text-xs">
-                        MoveEasy Packers & Movers
-                      </p>
-                      <p className="text-[var(--gray-500)] text-[10px] mt-1 leading-relaxed">
-                        123, MoveEasy Tower, Transport Nagar, Jaipur, Rajasthan -
-                        302018
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div className="map-right-area lg:col-span-2 relative bg-[var(--gray-100)] min-h-[300px] lg:min-h-[400px]">
+  <iframe
+    src="https://www.openstreetmap.org/export/embed.html?bbox=75.7162%2C26.8683%2C75.7562%2C26.8983&layer=mapnik&marker=26.8833%2C75.7362"
+    className="absolute inset-0 w-full h-full border-0"
+    title="Omsai Packers & Movers Location - Chitrakoot, Karni Vihar, Jaipur"
+  />
+  <div className="absolute top-4 right-4 bg-white rounded-xl shadow-lg p-4 max-w-[220px]">
+    <div className="flex items-start gap-2">
+      <div className="w-8 h-8 bg-[var(--blue-900)] rounded-full flex items-center justify-center flex-shrink-0">
+        <MapPin className="w-4 h-4 text-[var(--lime-400)]" />
+      </div>
+      <div>
+        <p className="text-[var(--blue-900)] font-bold text-xs">
+          Omsai Packers & Movers
+        </p>
+        <p className="text-[var(--gray-500)] text-[10px] mt-1 leading-relaxed">
+          Shop No. 5, Chitrakoot Pani ki Tanki, Karni Vihar Police Thana, Main 200ft. Bypass, Ajmer Road, Jaipur, Rajasthan
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
             </div>
           </div>
         </div>
@@ -677,13 +676,13 @@ export default function ContactUs() {
 
             <div className="text-center lg:text-right">
               <a
-                href="tel:18001234567"
+                href="tel:9694666677"
                 className="text-white font-bold text-xl lg:text-2xl hover:text-[var(--lime-400)] transition-colors"
               >
-                1800 123 4567
+                9694666677
               </a>
               <p className="text-[var(--blue-200)] text-sm mt-1">
-                support@moveeasy.com
+                omsaipackersandmovers@gmail.com
               </p>
             </div>
           </div>

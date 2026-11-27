@@ -669,10 +669,10 @@ export default function Careers() {
               <Phone className="w-5 h-5 text-white" />
               <div>
                 <a
-                  href="tel:18001234567"
+                  href="tel:9694666677"
                   className="text-white font-bold text-xl lg:text-2xl hover:text-(--blue-900) transition-colors"
                 >
-                  1800 123 4567
+                    9694666677
                 </a>
                 <p className="text-white/80 text-xs">
                   Mon - Sun (8:00 AM - 8:00 PM)
@@ -687,10 +687,10 @@ export default function Careers() {
               </div>
               <div>
                 <a
-                  href="mailto:info@omsaipackermover.com"
+                  href="mailto:omsaipackersandmovers@gmail.com"
                   className="text-white font-bold text-sm lg:text-base hover:text-(--blue-900) transition-colors"
                 >
-                  info@omsaipackermover.com
+                  omsaipackersandmovers@gmail.com
                 </a>
                 <p className="text-white/80 text-xs">
                   We&apos;d love to hear from you

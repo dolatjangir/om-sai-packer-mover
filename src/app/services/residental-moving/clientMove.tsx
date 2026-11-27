@@ -78,8 +78,8 @@ export const ctaSections = [
     },
 
     secondaryButton: {
-      text: "Call 1800 123 4567",
-      href: "tel:18001234567",
+      text: "Call 9694666677",
+      href: "tel:9694666677",
     },
   },
 
@@ -112,8 +112,8 @@ export const ctaSections = [
     },
 
     secondaryButton: {
-      text: "Call 1800 123 4567",
-      href: "tel:18001234567",
+      text: "Call 9694666677",
+      href: "tel:9694666677",
     },
   },
 ];
