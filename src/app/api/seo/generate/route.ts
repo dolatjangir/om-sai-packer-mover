@@ -1,8 +1,8 @@
 // app/api/seo/generate/route.ts
 
 import { NextRequest, NextResponse } from "next/server";
-import type { SEOPromptInput } from "../../../../../lib/seo-prompt";
 import { generateSEO } from "../../../../../lib/ai-service";
+import { SEOPromptInput } from "../../../../../lib/seo-prompts";
 
 interface GenerateRequest {
   pageName?: string;
