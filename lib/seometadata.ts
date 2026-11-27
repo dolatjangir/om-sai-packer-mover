@@ -33,8 +33,8 @@ function getValidCanonical(
       return currentPath;
     }
 
-    // Canonical must use aiworksforce.com
-    if (customUrl.hostname !== "aiworksforce.com") {
+    // Canonical must be on the same domain as the site
+    if (customUrl.hostname !== "omsaipackersandmovers.com") {
       return currentPath;
     }
 
