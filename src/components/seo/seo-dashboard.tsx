@@ -5,12 +5,11 @@ import {
   Search, Plus, Edit3, Trash2, CheckCircle, AlertCircle, FileText,
   Layout, Settings, X, Upload, Download, Filter, BarChart3, Users,
   Shield, Zap, Eye, Loader2, Globe, Save, Menu, ChevronDown, ChevronUp,
-  Check
+  Check,
+  RotateCcw
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { LogOut } from 'lucide-react';
-
-
 
 import AIGeneratePanel from './ai-generate-panel';
 import { SEOPromptOutput } from '../../../lib/seo-prompts';
@@ -25,6 +24,10 @@ interface SEOEntry {
   metaDescription: string;
   keywords: string[];
   canonicalUrl: string;
+  canonicalEnabled: boolean;
+  schemaEnabled: boolean;
+schemaType: string;
+schemaMarkup: string;
   ogTitle: string;
   ogDescription: string;
   ogImage: string;
@@ -169,11 +172,13 @@ function PreviewPanel({
   previewMode,
   setPreviewMode,
   calculatePreviewScore,
+  ogImagePreview
 }: {
   formData: Partial<SEOEntry>;
   previewMode: 'google' | 'facebook' | 'twitter';
   setPreviewMode: (m: 'google' | 'facebook' | 'twitter') => void;
   calculatePreviewScore: (e: Partial<SEOEntry>) => number;
+  ogImagePreview: string;
 }) {
   const score = calculatePreviewScore(formData);
   return (
@@ -207,8 +212,8 @@ function PreviewPanel({
                 <Search className="w-4 h-4 text-[var(--color-text-faint)]" />
               </div>
               <div className="min-w-0">
-                <p className="text-xs text-[var(--color-text-primary)] font-medium">CreatikAI</p>
-                <p className="text-xs text-green-700 truncate">{formData.canonicalUrl || 'https://creatikai.com'}{formData.url}</p>
+                <p className="text-xs text-[var(--color-text-primary)] font-medium">aiworksforce</p>
+                <p className="text-xs text-green-700 truncate">{formData.canonicalUrl || 'https://www.aiworksforce.com'}{formData.url}</p>
               </div>
             </div>
             <h5 className="text-[#1a0dab] text-base font-medium mb-1 hover:underline cursor-pointer line-clamp-1">
@@ -223,9 +228,9 @@ function PreviewPanel({
         {previewMode === 'facebook' && (
           <div className="bg-[var(--color-card-bg)] rounded-lg overflow-hidden shadow-sm border border-[var(--color-border)]">
             <div className="aspect-[1.91/1] bg-[var(--color-border-light)] flex items-center justify-center">
-              {formData.ogImage ? (
+              {(ogImagePreview || formData.ogImage) ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={formData.ogImage} alt="OG" className="w-full h-full object-cover" />
+                <img src={(ogImagePreview || formData.ogImage || "")} alt="OG" className="w-full h-full object-cover" />
               ) : (
                 <div className="text-center">
                   <FacebookIcon className="w-10 h-10 text-[var(--color-text-faint)] mx-auto mb-1" />
@@ -234,7 +239,7 @@ function PreviewPanel({
               )}
             </div>
             <div className="p-3 bg-[#f0f2f5]">
-              <p className="text-xs text-[var(--color-text-muted)] uppercase mb-1">OmSaiPackersMovers.COM</p>
+              <p className="text-xs text-[var(--color-text-muted)] uppercase mb-1">aiworksforce.COM</p>
               <h5 className="text-sm font-semibold text-[var(--color-text-primary)] line-clamp-1 mb-1">
                 {formData.ogTitle || formData.metaTitle || 'Page Title'}
               </h5>
@@ -250,7 +255,7 @@ function PreviewPanel({
             <div className="aspect-[2/1] bg-[var(--color-border-light)] flex items-center justify-center">
               {formData.twitterImage ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={formData.twitterImage} alt="Twitter" className="w-full h-full object-cover" />
+                <img src={ogImagePreview || formData.twitterImage} alt="Twitter" className="w-full h-full object-cover" />
               ) : (
                 <div className="text-center">
                   <TwitterIcon className="w-10 h-10 text-[var(--color-text-faint)] mx-auto mb-1" />
@@ -266,7 +271,7 @@ function PreviewPanel({
                 {formData.twitterDescription || formData.metaDescription || 'Description will appear here...'}
               </p>
               <p className="text-xs text-[var(--color-text-faint)] flex items-center gap-1">
-                <Globe className="w-3 h-3" /> creatikai.com
+                <Globe className="w-3 h-3" /> aiworksforce.com
               </p>
             </div>
           </div>
@@ -355,12 +360,22 @@ export default function SEODashboard({showlogout = false}:HeaderProp) {
   const [isCreateMode, setIsCreateMode] = useState(false);
   const [activeTab, setActiveTab] = useState<'all' | 'published' | 'draft'>('all');
   const [searchQuery, setSearchQuery] = useState('');
+
+
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
+const [scoreFilter, setScoreFilter] = useState('all');
+const [indexFilter, setIndexFilter] = useState('all');
+const [canonicalFilter, setCanonicalFilter] = useState('all');
+const [schemaFilter, setSchemaFilter] = useState('all');
+
+
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [activeSidebarItem, setActiveSidebarItem] = useState('seo');
   const [previewMode, setPreviewMode] = useState<'google' | 'facebook' | 'twitter'>('google');
   const [isLoading, setIsLoading] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [canonicalSearch, setCanonicalSearch] = useState('');
 const dropdownRef = useRef<HTMLDivElement>(null);
   // Responsive-only state
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
@@ -368,6 +383,14 @@ const dropdownRef = useRef<HTMLDivElement>(null);
 const [keywordInput, setKeywordInput] = useState('');
   const [formData, setFormData] = useState<Partial<SEOEntry>>({});
   const [isDirty, setIsDirty] = useState(false);
+
+  const [ogImageFile, setOgImageFile] = useState<File | null>(null);
+const [ogImagePreview, setOgImagePreview] = useState<string>('');
+
+const [twitterImageFile, setTwitterImageFile] = useState<File | null>(null);
+const [twitterImagePreview, setTwitterImagePreview] = useState("");
+
+
   const router = useRouter();
    const handleLogout = () => {
     // Clear cookie
@@ -386,6 +409,7 @@ const [keywordInput, setKeywordInput] = useState('');
   const handleClickOutside = (e: MouseEvent) => {
     if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
       setIsOpen(false);
+      setCanonicalSearch('');
     }
   };
   document.addEventListener("mousedown", handleClickOutside);
@@ -394,6 +418,16 @@ const [keywordInput, setKeywordInput] = useState('');
 const selectedLabel =
   canonicalUrl.find((v) => v.url === formData.canonicalUrl)?.pagename ||
   "Select Canonical URL";
+
+// filter canonicalUrl based on canonicalSearch
+  const filteredCanonicalUrls = canonicalUrl.filter((item) => {
+  const query = canonicalSearch.trim().toLowerCase();
+
+  return (
+    item.pagename.toLowerCase().includes(query) ||
+    item.url.toLowerCase().includes(query)
+  );
+});
 
   const handleSelect = (selectedUrl: string) => {
   handleInputChange("canonicalUrl", selectedUrl);
@@ -420,6 +454,8 @@ const selectedLabel =
   setIsOpen(false);
 };
 
+
+
   const loadData = useCallback(async () => {
     setIsLoading(true);
     try {
@@ -433,12 +469,36 @@ const selectedLabel =
     }
   }, [activeTab, searchQuery]);
 
-  useEffect(() => { loadData(); }, [loadData]);
+  // useEffect(() => { loadData(); }, [loadData]);
   useEffect(() => {
     const t = setTimeout(() => loadData(), 300);
     return () => clearTimeout(t);
   }, [searchQuery, loadData]);
 
+  const filteredEntries = entries.filter((entry) => {
+  const matchesScore =
+    scoreFilter === 'all' ||
+    (scoreFilter === 'excellent' && entry.seoScore >= 80) ||
+    (scoreFilter === 'good' && entry.seoScore >= 60 && entry.seoScore < 80) ||
+    (scoreFilter === 'poor' && entry.seoScore < 60);
+
+  const matchesIndex =
+    indexFilter === 'all' ||
+    (indexFilter === 'indexable' && entry.indexable) ||
+    (indexFilter === 'noindex' && !entry.indexable);
+
+  const matchesCanonical =
+    canonicalFilter === 'all' ||
+    (canonicalFilter === 'enabled' && entry.canonicalEnabled) ||
+    (canonicalFilter === 'disabled' && !entry.canonicalEnabled);
+
+  const matchesSchema =
+    schemaFilter === 'all' ||
+    (schemaFilter === 'enabled' && entry.schemaEnabled) ||
+    (schemaFilter === 'disabled' && !entry.schemaEnabled);
+
+  return matchesScore && matchesIndex && matchesCanonical && matchesSchema;
+});
   const showNotification = (message: string, type: Notification['type'] = 'success') => {
     const id = Date.now().toString();
     setNotifications(prev => [...prev, { id, message, type }]);
@@ -448,8 +508,13 @@ const selectedLabel =
   const handleCreate = () => {
     setIsCreateMode(true);
     setFormData({ pageName:'', slug:'', url:'', metaTitle:'', metaDescription:'', keywords:[],
-      canonicalUrl:'', ogTitle:'', ogDescription:'', ogImage:'', twitterTitle:'',
-      twitterDescription:'', twitterImage:'', indexable: true, status: 'published' });
+      schemaEnabled: false,
+schemaType: "",
+schemaMarkup: "",
+      canonicalUrl:'',
+      canonicalEnabled: false,
+       ogTitle:'', ogDescription:'', ogImage:'', twitterTitle:'',
+      twitterDescription:'', twitterImage:'', indexable: true, status: 'draft' });
     setIsModalOpen(true);
     setIsDirty(false);
     setIsPreviewOpen(false);
@@ -458,7 +523,18 @@ const selectedLabel =
   const handleEdit = async (entry: SEOEntry) => {
     setIsCreateMode(false);
     setSelectedEntry(entry);
-    setFormData({ ...entry });
+    setFormData({ 
+         ...entry,
+         // Schema Markup fields
+    schemaEnabled: entry.schemaEnabled ?? false,
+    schemaType: entry.schemaType ?? "",
+    schemaMarkup:
+      typeof entry.schemaMarkup === "string"
+        ? entry.schemaMarkup
+        : entry.schemaMarkup
+          ? JSON.stringify(entry.schemaMarkup, null, 2)
+          : "",
+        });
     setIsModalOpen(true);
     setIsDirty(false);
     setIsPreviewOpen(false);
@@ -475,33 +551,99 @@ const selectedLabel =
     }
   };
 
-  const handleSave = async () => {
-    if (!formData.pageName || !formData.metaTitle) {
-      showNotification('Please fill in required fields', 'error');
-      return;
-    }
-    setIsSaving(true);
-    try {
-      if (isCreateMode) {
-        await api.createEntry({
-          ...formData,
-          slug: formData.slug || generateSlug(formData.pageName || ''),
-          url: formData.url || `/${generateSlug(formData.pageName || '')}`,
-        });
-        showNotification('New SEO entry created successfully');
-      } else {
-        await api.updateEntry(selectedEntry!.id, formData);
-        showNotification('SEO entry updated successfully');
+  
+const handleSave = async () => {
+  if (!formData.pageName || !formData.metaTitle) {
+    showNotification('Please fill in required fields', 'error');
+    return;
+  }
+
+  setIsSaving(true);
+  try {
+    // NEW: Keep existing form data
+    let dataToSave: Partial<SEOEntry> = { ...formData };
+
+    // NEW: Upload facebook OG image to Cloudinary if a new file is selected
+    if (ogImageFile) {
+      const uploadData = new FormData();
+      uploadData.append('file', ogImageFile);
+
+      const uploadResponse = await fetch('/api/upload-og-image', {
+        method: 'POST',
+        body: uploadData,
+      });
+
+      const uploadResult = await uploadResponse.json();
+
+      if (
+        !uploadResponse.ok ||
+        !uploadResult.success ||
+        !uploadResult.url
+      ) {
+        throw new Error(
+          uploadResult.message || 'OG image upload failed'
+        );
       }
-      setIsModalOpen(false);
-      setIsDirty(false);
-      loadData();
-    } catch (error: unknown) {
-      showNotification((error as Error).message, 'error');
-    } finally {
-      setIsSaving(false);
+
+      // NEW: Store the Cloudinary URL in the existing ogImage field
+      dataToSave = {
+        ...dataToSave,
+        ogImage: uploadResult.url,
+      };
     }
-  };
+    // NEW: Upload Twitter image to Cloudinary if a new file is selected
+    if (twitterImageFile) {
+  const uploadData = new FormData();
+  uploadData.append("file", twitterImageFile);
+
+  const uploadResponse = await fetch("/api/upload-og-image", {
+    method: "POST",
+    body: uploadData,
+  });
+
+  const uploadResult = await uploadResponse.json();
+
+  if (
+    !uploadResponse.ok ||
+    !uploadResult.success ||
+    !uploadResult.url
+  ) {
+    throw new Error(
+      uploadResult.message || "Twitter image upload failed"
+    );
+  }
+
+  dataToSave.twitterImage = uploadResult.url;
+}
+
+    // EXISTING: Create SEO entry
+    if (isCreateMode) {
+      await api.createEntry({
+        ...dataToSave,
+        slug: dataToSave.slug || generateSlug(dataToSave.pageName || ''),
+        url: dataToSave.url || `/${generateSlug(dataToSave.pageName || '')}`,
+      });
+      showNotification('New SEO entry created successfully');
+    } else {
+      // EXISTING: Update SEO entry
+      await api.updateEntry(selectedEntry!.id, dataToSave);
+      showNotification('SEO entry updated successfully');
+    }
+
+    // EXISTING: Close modal and refresh data
+    setIsModalOpen(false);
+    setIsDirty(false);
+    loadData();
+
+    // NEW: Clear selected file after successful save
+    setOgImageFile(null);
+    setOgImagePreview('');
+  } catch (error: unknown) {
+    showNotification((error as Error).message, 'error');
+  } finally {
+    setIsSaving(false);
+  }
+};
 
   const handleInputChange = (field: keyof SEOEntry, value: unknown) => {
     setFormData(prev => {
@@ -556,19 +698,19 @@ const handleKeywordsChange = (value: string) => {
     e.target.value = '';
   };
 
-  const loadBrokerStats = async () => {
-  try {
-    const res = await fetch("/api/brokers"); //  broker API
-    const data = await res.json();
+//   const loadBrokerStats = async () => {
+//   try {
+//     const res = await fetch("/api/brokers"); //  broker API
+//     const data = await res.json();
 
-    setBrokerCount(data.length); // or data.total if you return it
-  } catch (err) {
-    console.error(err);
-  }
-};
-useEffect(() => {
-  loadBrokerStats();
-}, []);
+//     setBrokerCount(data.length); // or data.total if you return it
+//   } catch (err) {
+//     console.error(err);
+//   }
+// };
+// useEffect(() => {
+//   loadBrokerStats();
+// }, []);
   const calculatePreviewScore = (entry: Partial<SEOEntry>): number => {
     let score = 0;
     if (entry.metaTitle && entry.metaTitle.length >= 50 && entry.metaTitle.length <= 60) score += 25;
@@ -626,7 +768,7 @@ useEffect(() => {
       </div>
       <div className="flex-1 min-w-0">
         <p className="text-sm font-medium text-[var(--color-primary-dark)] truncate">Admin User</p>
-        <p className="text-xs text-[var(--color-primary)] truncate">admin@creatikai.com</p>
+        <p className="text-xs text-[var(--color-primary)] truncate">admin@aiworksforce.com</p>
       </div>
     </div>
   );
@@ -652,7 +794,7 @@ useEffect(() => {
           <div className="flex items-center gap-3">
            <img src="/creatikai-logo.png"/>
             <div>
-              <h1 className="font-bold text-lg text-[var(--color-primary-dark)]">CreatikAi</h1>
+              <h1 className="font-bold text-lg text-[var(--color-primary-dark)]">aiworksforce</h1>
               <p className="text-xs text-[var(--color-primary)]">Admin Dashboard</p>
             </div>
           </div>
@@ -677,7 +819,7 @@ useEffect(() => {
                <img src="/creatikai-logo.png"/>
             </div>
             <div>
-              <h1 className="font-bold text-xl text-[var(--color-primary-dark)]">CreatikAI</h1>
+              <h1 className="font-bold text-xl text-[var(--color-primary-dark)]">aiworksforce</h1>
               <p className="text-xs text-[var(--color-primary)]">Admin Dashboard</p>
             </div>
           </div>
@@ -696,7 +838,7 @@ useEffect(() => {
      `}>
        {activeSidebarItem === "seo" &&  <div className=" ">
         {/* Header */}
-        <header className="bg-[var(--color-card-bg)] rounded-2xl border-b border-[var(--color-border-hover)] ">
+        <header className="bg-[var(--color-card-bg)] border-b border-[var(--color-border-hover)] sticky top-0 z-20">
           <div className="px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <button
@@ -817,12 +959,99 @@ useEffect(() => {
                   className="pl-10 pr-4 py-2 w-full sm:max-w-xs bg-[var(--color-section-alt)] border border-[var(--color-border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent transition-all"
                 />
               </div>
-                <button className="p-2 text-[var(--color-text-secondary)] hover:bg-[var(--color-border-light)] rounded-xl transition-colors shrink-0">
+                <button onClick={() => setIsFilterOpen((prev) => !prev)} className="p-2 text-[var(--color-text-secondary)] hover:bg-[var(--color-border-light)] rounded-xl transition-colors shrink-0">
                   <Filter className="min-w-4 min-h-4 sm:min-w-5 sm:min-h-5" />
                 </button>
                 </div>
+                
               </div>
-             
+
+              {/* Filter Panel */}
+   {isFilterOpen && (
+  <div className="filter-panel-animation grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-card-bg)] shadow-sm">    <div className="flex flex-col gap-2">
+      <label className="block text-sm font-medium text-[var(--color-text)]">
+        SEO Score
+      </label>
+      <select
+        value={scoreFilter}
+        onChange={(e) => setScoreFilter(e.target.value)}
+        className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-card-bg)] px-3 py-2.5 text-sm text-[var(--color-text)] outline-none transition-all duration-200 focus:border-[var(--color-brand-blue)] focus:ring-2 focus:ring-[var(--color-brand-blue)]/20"
+      >
+        <option value="all">All Scores</option>
+        <option value="excellent">Excellent (80+)</option>
+        <option value="good">Good (60–79)</option>
+        <option value="poor">Needs Improvement (&lt;60)</option>
+      </select>
+    </div>
+
+    <div className="flex flex-col gap-2">
+      <label className="block text-sm font-medium text-[var(--color-text)]">
+        Indexing
+      </label>
+      <select
+        value={indexFilter}
+        onChange={(e) => setIndexFilter(e.target.value)}
+        className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-card-bg)] px-3 py-2.5 text-sm text-[var(--color-text)] outline-none transition-all duration-200 focus:border-[var(--color-brand-blue)] focus:ring-2 focus:ring-[var(--color-brand-blue)]/20"
+      >
+        <option value="all">All Pages</option>
+        <option value="indexable">Indexable</option>
+        <option value="noindex">Noindex</option>
+      </select>
+    </div>
+
+    <div className="flex flex-col gap-2">
+      <label className="block text-sm font-medium text-[var(--color-text)]">
+        Canonical
+      </label>
+      <select
+        value={canonicalFilter}
+        onChange={(e) => setCanonicalFilter(e.target.value)}
+        className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-card-bg)] px-3 py-2.5 text-sm text-[var(--color-text)] outline-none transition-all duration-200 focus:border-[var(--color-brand-blue)] focus:ring-2 focus:ring-[var(--color-brand-blue)]/20"
+      >
+        <option value="all">All</option>
+        <option value="enabled">Enabled</option>
+        <option value="disabled">Disabled</option>
+      </select>
+    </div>
+
+    <div className="flex flex-col gap-2">
+      <label className="block text-sm font-medium text-[var(--color-text)]">
+        Schema Markup
+      </label>
+      <select
+        value={schemaFilter}
+        onChange={(e) => setSchemaFilter(e.target.value)}
+        className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-card-bg)] px-3 py-2.5 text-sm text-[var(--color-text)] outline-none transition-all duration-200 focus:border-[var(--color-brand-blue)] focus:ring-2 focus:ring-[var(--color-brand-blue)]/20"
+      >
+        <option value="all">All</option>
+        <option value="enabled">Enabled</option>
+        <option value="disabled">Disabled</option>
+      </select>
+    </div>
+
+    <div className="sm:col-span-2 lg:col-span-4 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-3 border-t border-[var(--color-border)]">
+      <p className="text-xs text-[var(--color-text-muted)]">
+        Refine your SEO entries using the filters above.
+      </p>
+
+      <button
+        type="button"
+        onClick={() => {
+          setScoreFilter('all');
+          setIndexFilter('all');
+          setCanonicalFilter('all');
+          setSchemaFilter('all');
+        }}
+        className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-card-bg)] px-4 py-2.5 text-sm font-medium text-[var(--color-text)] transition-all duration-200 hover:bg-[var(--color-brand-blue-soft)] hover:border-[var(--color-brand-blue)] hover:text-[var(--color-brand-blue)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-blue)]/20"
+      >
+        <RotateCcw className="h-4 w-4" />
+        Reset Filters
+      </button>
+    </div>
+  </div>
+)}
+
+
             </div>
 
             {/* Desktop table */}
@@ -851,7 +1080,7 @@ useEffect(() => {
                       <p className="text-[var(--color-text-muted)] font-medium">No pages found</p>
                       <p className="text-sm text-[var(--color-text-faint)] mt-1">Try adjusting your search or filters</p>
                     </td></tr>
-                  ) : entries.map(entry => (
+                  ) : filteredEntries.map(entry => (
                     <tr key={entry.id} className="hover:bg-[var(--color-section-alt)] transition-colors group">
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
@@ -985,6 +1214,45 @@ useEffect(() => {
                 </div>
               </div>
               <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+                {/* {isCreateMode && ( */}
+  <AIGeneratePanel
+    pageName={formData.pageName || ""}
+    canonicalUrl={formData.canonicalUrl || ""}
+    slug={formData.slug || ""}
+    onGenerated={(data: SEOPromptOutput) => {
+       
+      
+      
+      setFormData((prev) => ({
+  ...prev,
+  metaTitle: prev.metaTitle || data.metaTitle,
+  metaDescription: prev.metaDescription || data.metaDescription,
+  keywords: (prev.keywords?.length) ? prev.keywords : data.keywords,
+  ogTitle: prev.ogTitle || data.ogTitle,
+  ogDescription: prev.ogDescription || data.ogDescription,
+  ogImage: prev.ogImage || data.ogImage,
+  twitterTitle: prev.twitterTitle || data.twitterTitle,
+  twitterDescription: prev.twitterDescription || data.twitterDescription,
+  twitterImage: prev.twitterImage || data.twitterImage,
+  schemaEnabled: prev.schemaEnabled || true,
+  schemaType: prev.schemaType || data.schemaType,
+  schemaMarkup: prev.schemaMarkup || data.schemaMarkup,
+}));
+
+if (!formData.keywords?.length) {
+  setKeywordInput(data.keywords.join(", "));
+}
+
+      setKeywordInput(data.keywords.join(", "));
+      setIsDirty(true);
+
+      showNotification(
+        "AI generated SEO metadata and schema!",
+        "success"
+      );
+    }}
+  />
+{/* )} */}
                 {isDirty && (
                   <>
                     <span className="hidden sm:flex text-sm text-amber-600 items-center gap-1">
@@ -1023,7 +1291,7 @@ useEffect(() => {
         type="text" 
         value={formData.pageName || ''} 
         onChange={(e) => handleInputChange('pageName', e.target.value)}
-        className="w-full px-4 py-2.5 text-(--color-text-secondary) bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent transition-all"
+        className="w-full px-4 py-2.5 bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent transition-all"
         placeholder="e.g., Home, About Us" 
       />
     </div>
@@ -1035,7 +1303,7 @@ useEffect(() => {
           type="text" 
           value={formData.slug || ''} 
           onChange={(e) => handleInputChange('slug', e.target.value)}
-          className={`w-full pl-7 pr-4 py-2.5 border text-(--color-text-secondary) rounded-xl text-sm ${isCreateMode ? 'bg-[var(--color-card-bg)] focus:ring-2 focus:ring-[var(--color-primary)]' : 'bg-[var(--color-section-alt)] border-[var(--color-border)] text-[var(--color-text-secondary)]'}`}
+          className={`w-full pl-7 pr-4 py-2.5 border rounded-xl text-sm ${isCreateMode ? 'bg-[var(--color-card-bg)] border-[var(--color-border)] focus:ring-2 focus:ring-[var(--color-primary)]' : 'bg-[var(--color-section-alt)] border-[var(--color-border)] text-[var(--color-text-secondary)]'}`}
           readOnly={!isCreateMode} 
         />
       </div>
@@ -1049,12 +1317,12 @@ useEffect(() => {
   <button
     type="button"
     onClick={() => setIsOpen((prev) => !prev)}
-    className={`w-full flex items-center justify-between px-4 py-2.5 bg-white border rounded-xl text-sm text-left transition-all duration-150
+    className={`w-full flex items-center justify-between px-4 py-2.5 bg-[var(--color-card-bg)] border rounded-xl text-sm text-left transition-all duration-150
       ${isOpen
-        ? "border-blue-500 ring-2 ring-blue-100"
-        : "border-slate-200 hover:border-blue-300"
+        ? "border-[var(--color-primary)] ring-2 ring-[var(--color-primary)]/20"
+        : "border-[var(--color-border)] hover:border-[var(--color-border-hover)]"
       }
-      ${!formData.canonicalUrl ? "text-slate-400" : "text-slate-700"}
+      ${!formData.canonicalUrl ? "text-[var(--color-text-muted)]" : "text-[var(--color-text-primary)]"}
     `}
   >
     <span className="truncate">{selectedLabel}</span>
@@ -1067,43 +1335,159 @@ useEffect(() => {
   </button>
 
   {/* Dropdown panel */}
-  {isOpen && (
-    <div
-      className="absolute z-20 mt-2 w-full bg-white border border-blue-100 rounded-xl shadow-lg shadow-blue-900/5 py-1.5 h-64 overflow-y-auto
-                 animate-in fade-in slide-in-from-top-1 duration-150"
-    >
-      {canonicalUrl.length === 0 && (
-        <div className="px-4 py-2.5 text-sm text-slate-400">No options available</div>
-      )}
+ 
+{/* Dropdown panel */}
+{isOpen && (
+  <div
+    className="absolute z-20 mt-2 w-full bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-xl shadow-lg animate-in fade-in slide-in-from-top-1 duration-150"
+  >
+    {/* Search input */}
+    <div className="sticky top-0 z-10 bg-[var(--color-card-bg)] p-2 border-b border-[var(--color-border)] rounded-t-xl">
+      <div className="relative">
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
 
-      {canonicalUrl.map((value, index) => {
-        const isSelected = formData.canonicalUrl === value.url;
-        return (
-          <button
-            key={index}
-            type="button"
-            onClick={() => handleSelect(value.url)}
-            className={`w-full flex items-center justify-between px-4 py-2.5 text-sm text-left transition-colors
-              ${isSelected
-                ? "bg-blue-50 text-blue-700 font-medium"
-                : "text-slate-700 hover:bg-blue-50/60"
-              }
-            `}
-          >
-            <span className="truncate">{value.pagename}</span>
-            {isSelected && <Check size={15} className="text-blue-600 shrink-0 ml-2" />}
-          </button>
-        );
-      })}
+        <input
+          type="text"
+          value={canonicalSearch}
+          onChange={(e) => setCanonicalSearch(e.target.value)}
+          placeholder="Search page name or URL..."
+          className="w-full pl-9 pr-3 py-2.5 border border-[var(--color-border)] bg-[var(--color-bg)] rounded-lg text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] placeholder:opacity-100 outline-none focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/20"
+        />
+      </div>
     </div>
-  )}
+
+    {/* Filtered page options */}
+    <div className="max-h-52 overflow-y-auto py-1">
+      {canonicalUrl.length === 0 ? (
+        <div className="px-4 py-3 text-sm text-[var(--color-text-muted)]">
+          No options available
+        </div>
+      ) : filteredCanonicalUrls.length === 0 ? (
+        <div className="px-4 py-3 text-sm text-[var(--color-text-muted)]">
+          No pages found
+        </div>
+      ) : (
+        filteredCanonicalUrls.map((value) => {
+          const isSelected = formData.canonicalUrl === value.url;
+
+          return (
+            <button
+              key={value.url}
+              type="button"
+              onClick={() => handleSelect(value.url)}
+              className={`w-full flex items-center justify-between px-4 py-2.5 text-sm text-left transition-colors ${
+                isSelected
+                  ? "bg-[var(--color-badge-bg)] text-[var(--color-primary-dark)] font-medium"
+                  : "text-[var(--color-text-secondary)] hover:bg-[var(--color-section-alt)]"
+              }`}
+            >
+              <span className="truncate">{value.pagename}</span>
+
+              {isSelected && (
+                <Check
+                  size={15}
+                  className="text-[var(--color-primary)] shrink-0 ml-2"
+                />
+              )}
+            </button>
+          );
+        })
+      )}
+    </div>
+  </div>
+)}
+
 </div>
+<label className="flex items-center gap-2 text-sm font-medium text-[var(--color-text-secondary)] cursor-pointer">
+  <input
+    type="checkbox"
+    checked={formData.canonicalEnabled ?? false}
+    onChange={(e) =>
+      handleInputChange("canonicalEnabled", e.target.checked)
+    }
+    className="h-4 w-4 accent-[var(--color-primary)]"
+  />
+  <span>Enable Canonical URL</span>
+</label>
+
   </div>
 
+{/* Schema Markup (JSON-LD) */}
+<div className="space-y-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-card-bg)] p-4">
+  <h3 className="text-lg font-semibold text-[var(--color-text-primary)]">
+    Schema Markup (JSON-LD)
+  </h3>
+
+  {/* Enable Schema */}
+  <label className="flex items-center gap-2 text-sm font-medium text-[var(--color-text-secondary)] cursor-pointer">
+    <input
+      type="checkbox"
+      checked={formData.schemaEnabled ?? false}
+      onChange={(e) =>
+        handleInputChange("schemaEnabled", e.target.checked)
+      }
+      className="h-4 w-4 accent-[var(--color-primary)]"
+    />
+    <span>Enable Schema Markup</span>
+  </label>
+
+  {/* Schema Type */}
+  <div className="space-y-2">
+    <label htmlFor="schemaType" className="block text-sm font-medium text-[var(--color-text-primary)]">
+      Schema Type
+    </label>
+
+    <select
+      id="schemaType"
+      value={formData.schemaType ?? ""}
+      onChange={(e) =>
+        handleInputChange("schemaType", e.target.value)
+      }
+      className="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2.5 text-sm text-[var(--color-text-primary)] outline-none transition focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/20"
+    >
+      <option value="">Select schema type</option>
+      <option value="Organization">Organization</option>
+      <option value="WebSite">WebSite</option>
+      <option value="Service">Service</option>
+      <option value="Article">Article</option>
+      <option value="BreadcrumbList">BreadcrumbList</option>
+      <option value="FAQPage">FAQPage</option>
+      <option value="Custom">Custom JSON-LD</option>
+    </select>
+  </div>
+
+  {/* JSON-LD Editor */}
+  <div className="space-y-2">
+    <label htmlFor="schemaMarkup" className="block text-sm font-medium text-[var(--color-text-primary)]">
+      JSON-LD Markup
+    </label>
+
+    <textarea
+      id="schemaMarkup"
+      value={formData.schemaMarkup ?? ""}
+      onChange={(e) =>
+        handleInputChange("schemaMarkup", e.target.value)
+      }
+      placeholder={`{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "AI Automation"
+}`}
+      rows={10}
+      spellCheck={false}
+      className="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2.5 font-mono text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] placeholder:opacity-100 outline-none transition focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/20"
+    />
+
+    <p className="text-sm text-[var(--color-text-muted)]">
+      Enter valid JSON-LD structured data for this page.
+    </p>
+  </div>
+</div>
+
   {/* === AI GENERATE PANEL — INSERTED HERE === */}
-  <AIGeneratePanel
+  {/* <AIGeneratePanel
     pageName={formData.pageName || ''}
-    canonicalUrl={formData.canonicalUrl || 'https://creatikai.com'}
+    canonicalUrl={formData.canonicalUrl || 'https://www.aiworksforce.com'}
     onGenerated={(data: SEOPromptOutput) => {
       setFormData(prev => ({
         ...prev,
@@ -1121,7 +1505,7 @@ useEffect(() => {
       setIsDirty(true);
       showNotification('AI generated SEO metadata!', 'success');
     }}
-  />
+  /> */}
   {/* === END AI PANEL === */}
 </div>
 
@@ -1136,7 +1520,9 @@ useEffect(() => {
                         <span className={`text-xs font-medium ${(formData.metaTitle?.length || 0) >= 50 && (formData.metaTitle?.length || 0) <= 60 ? 'text-green-600' : 'text-amber-600'}`}>{formData.metaTitle?.length || 0}/60</span>
                       </div>
                       <input type="text" value={formData.metaTitle || ''} onChange={(e) => handleInputChange('metaTitle', e.target.value)}
-                        className="w-full px-4 py-2.5 text-(--color-text-secondary) bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-all"
+                        className="w-full px-4 py-2.5 bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-all text-[var(--color-text-primary)]
+placeholder:text-[var(--color-text-muted)]
+placeholder:opacity-100"
                         placeholder="Page title for search results" />
                       <p className="text-xs text-[var(--color-text-muted)] mt-1.5">Recommended: 50-60 characters for optimal display</p>
                     </div>
@@ -1146,14 +1532,18 @@ useEffect(() => {
                         <span className={`text-xs font-medium ${(formData.metaDescription?.length || 0) >= 150 && (formData.metaDescription?.length || 0) <= 160 ? 'text-green-600' : 'text-amber-600'}`}>{formData.metaDescription?.length || 0}/160</span>
                       </div>
                       <textarea value={formData.metaDescription || ''} onChange={(e) => handleInputChange('metaDescription', e.target.value)} rows={3}
-                        className="w-full px-4 py-2.5 bg-[var(--color-card-bg)] text-(--color-text-secondary)  border border-[var(--color-border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-all resize-none"
+                        className="w-full px-4 py-2.5 bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-all resize-none text-[var(--color-text-primary)]
+placeholder:text-[var(--color-text-muted)]
+placeholder:opacity-100"
                         placeholder="Brief description of the page content" />
                       <p className="text-xs text-[var(--color-text-muted)] mt-1.5">Recommended: 150-160 characters for optimal display</p>
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-1.5">Keywords</label>
                       <input type="text" value={keywordInput} onChange={(e) => handleKeywordsChange(e.target.value)}
-                        className="w-full px-4 py-2.5 text-(--color-text-secondary) bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-all"
+                        className="w-full px-4 py-2.5 bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-all text-[var(--color-text-primary)]
+placeholder:text-[var(--color-text-muted)]
+placeholder:opacity-100"
                         placeholder="real estate, property, AI, automation" />
                       <div className="flex flex-wrap gap-2 mt-2">
                         {(formData.keywords || []).map((keyword, idx) => (
@@ -1172,15 +1562,29 @@ useEffect(() => {
                       <div>
                         <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-1.5">OG Title</label>
                         <input type="text" value={formData.ogTitle || ''} onChange={(e) => handleInputChange('ogTitle', e.target.value)}
-                          className="w-full px-4 py-2.5 text-(--color-text-secondary) bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-all"
+                          className="w-full px-4 py-2.5 bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-all text-[var(--color-text-primary)]
+placeholder:text-[var(--color-text-muted)]
+placeholder:opacity-100"
                           placeholder="Title for social sharing" />
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-1.5">OG Image URL</label>
                         <div className="relative">
-                          <input type="text" value={formData.ogImage || ''} onChange={(e) => handleInputChange('ogImage', e.target.value)}
-                            className="w-full pl-10 pr-4 py-2.5 text-(--color-text-secondary) bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-all"
-                            placeholder="https://..." />
+                         <input
+                            type="file"
+                            accept="image/png,image/jpeg,image/webp"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              if (!file) return;
+
+                              setOgImageFile(file);
+                              setOgImagePreview(URL.createObjectURL(file));
+                              setIsDirty(true);
+                            }}
+                            className="w-full pl-10 pr-4 py-2.5 bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-all text-[var(--color-text-primary)]
+placeholder:text-[var(--color-text-muted)]
+placeholder:opacity-100"
+                          />
                           <Upload className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--color-text-faint)]" />
                         </div>
                       </div>
@@ -1188,7 +1592,9 @@ useEffect(() => {
                     <div>
                       <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-1.5">OG Description</label>
                       <textarea value={formData.ogDescription || ''} onChange={(e) => handleInputChange('ogDescription', e.target.value)} rows={2}
-                        className="w-full px-4 py-2.5 text-(--color-text-secondary) bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-all resize-none"
+                        className="w-full px-4 py-2.5 bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-all resize-none text-[var(--color-text-primary)]
+placeholder:text-[var(--color-text-muted)]
+placeholder:opacity-100"
                         placeholder="Description for Facebook sharing" />
                     </div>
                   </div>
@@ -1202,15 +1608,29 @@ useEffect(() => {
                       <div>
                         <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-1.5">Twitter Title</label>
                         <input type="text" value={formData.twitterTitle || ''} onChange={(e) => handleInputChange('twitterTitle', e.target.value)}
-                          className="w-full px-4 py-2.5 text-(--color-text-secondary) bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-all"
+                          className="w-full px-4 py-2.5 bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-all text-[var(--color-text-primary)]
+placeholder:text-[var(--color-text-muted)]
+placeholder:opacity-100"
                           placeholder="Title for Twitter cards" />
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-1.5">Twitter Image URL</label>
                         <div className="relative">
-                          <input type="text" value={formData.twitterImage || ''} onChange={(e) => handleInputChange('twitterImage', e.target.value)}
-                            className="w-full pl-10 pr-4 py-2.5 text-(--color-text-secondary) bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-all"
-                            placeholder="https://..." />
+                          <input
+    type="file"
+    accept="image/png,image/jpeg,image/webp"
+    onChange={(e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      setTwitterImageFile(file);
+      setTwitterImagePreview(URL.createObjectURL(file));
+      setIsDirty(true);
+    }}
+    className="w-full pl-10 pr-4 py-2.5 bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-all text-[var(--color-text-primary)]
+placeholder:text-[var(--color-text-muted)]
+placeholder:opacity-100"
+  />
                           <Upload className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--color-text-faint)]" />
                         </div>
                       </div>
@@ -1218,7 +1638,9 @@ useEffect(() => {
                     <div>
                       <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-1.5">Twitter Description</label>
                       <textarea value={formData.twitterDescription || ''} onChange={(e) => handleInputChange('twitterDescription', e.target.value)} rows={2}
-                        className="w-full px-4 py-2.5 text-(--color-text-secondary) bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-all resize-none"
+                        className="w-full px-4 py-2.5 bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-all resize-none text-[var(--color-text-primary)]
+placeholder:text-[var(--color-text-muted)]
+placeholder:opacity-100"
                         placeholder="Description for Twitter cards" />
                     </div>
                   </div>
@@ -1235,9 +1657,9 @@ useEffect(() => {
                         <span className="text-sm text-[var(--color-text-secondary)]">Allow search engine indexing</span>
                       </label>
                       <label className="flex items-center gap-3 cursor-pointer">
-                        <input type="checkbox" checked={formData.status === 'draft'} onChange={(e) => handleInputChange('status', e.target.checked ? 'draft' : 'published')}
+                        <input type="checkbox" checked={formData.status === 'published'} onChange={(e) => handleInputChange('status', e.target.checked ? 'published' : 'draft')}
                           className="w-5 h-5 rounded border-[var(--color-border)] text-[var(--color-primary)] focus:ring-[var(--color-primary)]" />
-                        <span className="text-sm text-[var(--color-text-secondary)]">draft</span>
+                        <span className="text-sm text-[var(--color-text-secondary)]">Published</span>
                       </label>
                     </div>
                   </div>
@@ -1256,7 +1678,13 @@ useEffect(() => {
                     </button>
                     {isPreviewOpen && (
                       <div className="mt-3 bg-[var(--color-section-alt)] rounded-2xl border border-[var(--color-border)] p-4 space-y-5">
-                        <PreviewPanel formData={formData} previewMode={previewMode} setPreviewMode={setPreviewMode} calculatePreviewScore={calculatePreviewScore} />
+                        <PreviewPanel 
+                        formData={formData}
+                         previewMode={previewMode}
+                          setPreviewMode={setPreviewMode}
+                           calculatePreviewScore={calculatePreviewScore}
+                            ogImagePreview={ogImagePreview}
+                           />
                       </div>
                     )}
                   </div>
@@ -1264,7 +1692,13 @@ useEffect(() => {
 
                 {/* Preview sidebar – desktop only */}
                 <div className="hidden lg:block bg-[var(--color-section-alt)] p-6 space-y-6">
-                  <PreviewPanel formData={formData} previewMode={previewMode} setPreviewMode={setPreviewMode} calculatePreviewScore={calculatePreviewScore} />
+                  <PreviewPanel 
+                  formData={formData}
+                   previewMode={previewMode}
+                    setPreviewMode={setPreviewMode}
+                    calculatePreviewScore={calculatePreviewScore}
+                     ogImagePreview={ogImagePreview}
+                      />
                 </div>
 
               </div>
@@ -1309,3 +1743,4 @@ useEffect(() => {
     </div>
   );
 }
+
