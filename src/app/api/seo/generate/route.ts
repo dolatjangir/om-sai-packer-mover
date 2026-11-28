@@ -89,6 +89,8 @@ async function fetchPageContent(
 }
 
 export async function POST(request: NextRequest) {
+  let stage = "request_validation";
+
   try {
     const body: GenerateRequest = await request.json();
 
@@ -102,11 +104,35 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // The header button sends an empty pageContent.
-    // Retrieve the selected page content on the server.
-    const pageContent =
-      body.pageContent?.trim() ||
-      (await fetchPageContent(canonicalUrl));
+    let pageContent = body.pageContent?.trim() || "";
+
+    // STEP 1: Fetch website content
+    if (!pageContent) {
+      stage = "website_fetch";
+
+      try {
+        console.log("[SEO] Starting website content fetch:", canonicalUrl);
+
+        pageContent = await fetchPageContent(canonicalUrl);
+
+        console.log("[SEO] Website content fetched successfully", {
+          contentLength: pageContent.length,
+        });
+      } catch (error: unknown) {
+        const err = error as Error & { cause?: unknown };
+
+        console.error("[SEO] WEBSITE FETCH FAILED:", err);
+        console.error("[SEO] WEBSITE FETCH CAUSE:", err.cause);
+
+        return NextResponse.json(
+          {
+            error: "Could not fetch the selected website page",
+            stage: "website_fetch",
+          },
+          { status: 502 }
+        );
+      }
+    }
 
     const input: SEOPromptInput = {
       pageName,
@@ -114,19 +140,36 @@ export async function POST(request: NextRequest) {
       pageContent,
     };
 
-    const seoData = await generateSEO(input);
+    // STEP 2: Generate SEO using Gemini
+    stage = "gemini_generation";
 
-    return NextResponse.json(seoData);
+    try {
+      console.log("[SEO] Starting Gemini generation");
+
+      const seoData = await generateSEO(input);
+
+      console.log("[SEO] Gemini generation successful");
+
+      return NextResponse.json(seoData);
+    } catch (error: unknown) {
+      const err = error as Error & { cause?: unknown };
+
+      console.error("[SEO] GEMINI GENERATION FAILED:", err);
+      console.error("[SEO] GEMINI FAILURE CAUSE:", err.cause);
+
+      return NextResponse.json(
+        {
+          error: "Gemini API generation failed",
+          stage: "gemini_generation",
+        },
+        { status: 502 }
+      );
+    }
   } catch (error: unknown) {
-    console.error("SEO Generate Error:", error);
+    console.error(`[SEO] Error during ${stage}:`, error);
 
     return NextResponse.json(
-      {
-        error:
-          error instanceof Error
-            ? error.message
-            : "SEO generation failed",
-      },
+      { error: "SEO generation failed", stage },
       { status: 500 }
     );
   }
