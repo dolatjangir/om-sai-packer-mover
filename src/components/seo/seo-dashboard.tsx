@@ -971,7 +971,7 @@ placeholder:opacity-100"
               {/* Filter Panel */}
    {isFilterOpen && (
   <div className="filter-panel-animation grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-card-bg)] shadow-sm">    <div className="flex flex-col gap-2">
-      <label className="block text-sm font-medium text-[var(--color-text-primary)]">
+      <label className="block text-sm font-medium  text-[var(--color-text-primary)]">
         SEO Score
       </label>
       <select
@@ -989,7 +989,7 @@ placeholder:opacity-100"
     </div>
 
     <div className="flex flex-col gap-2">
-      <label className="block text-sm font-medium text-[var(--color-text-primary)]">
+      <label className="block text-sm font-medium  text-[var(--color-text-primary)]">
         Indexing
       </label>
       <select
@@ -1006,7 +1006,7 @@ placeholder:opacity-100"
     </div>
 
     <div className="flex flex-col gap-2">
-      <label className="block text-sm font-medium text-[var(--color-text-primary)]">
+      <label className="block text-sm font-medium  text-[var(--color-text-primary)]">
         Canonical
       </label>
       <select
@@ -1023,8 +1023,7 @@ placeholder:opacity-100"
     </div>
 
     <div className="flex flex-col gap-2">
-      <label className="block text-sm font-medium text-[var(--color-text)]  text-[var(--color-text-primary)]"
-
+      <label className="block text-sm font-medium  text-[var(--color-text-primary)]">
         Schema Markup
       </label>
       <select
