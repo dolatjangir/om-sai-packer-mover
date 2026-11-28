@@ -956,7 +956,9 @@ const handleKeywordsChange = (value: string) => {
                   placeholder="Search pages..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-10 pr-4 py-2 w-full sm:max-w-xs bg-[var(--color-section-alt)] border border-[var(--color-border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent transition-all"
+                  className="pl-10 pr-4 py-2 w-full sm:max-w-xs bg-[var(--color-section-alt)] border border-[var(--color-border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent transition-all  text-[var(--color-text-primary)]
+placeholder:text-[var(--color-text-muted)]
+placeholder:opacity-100"
                 />
               </div>
                 <button onClick={() => setIsFilterOpen((prev) => !prev)} className="p-2 text-[var(--color-text-secondary)] hover:bg-[var(--color-border-light)] rounded-xl transition-colors shrink-0">
@@ -975,7 +977,9 @@ const handleKeywordsChange = (value: string) => {
       <select
         value={scoreFilter}
         onChange={(e) => setScoreFilter(e.target.value)}
-        className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-card-bg)] px-3 py-2.5 text-sm text-[var(--color-text)] outline-none transition-all duration-200 focus:border-[var(--color-brand-blue)] focus:ring-2 focus:ring-[var(--color-brand-blue)]/20"
+        className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-card-bg)] px-3 py-2.5 text-sm text-[var(--color-text)] outline-none transition-all duration-200 focus:border-[var(--color-brand-blue)] focus:ring-2 focus:ring-[var(--color-brand-blue)]/20  text-[var(--color-text-primary)]
+placeholder:text-[var(--color-text-muted)]
+placeholder:opacity-100"
       >
         <option value="all">All Scores</option>
         <option value="excellent">Excellent (80+)</option>
@@ -991,7 +995,9 @@ const handleKeywordsChange = (value: string) => {
       <select
         value={indexFilter}
         onChange={(e) => setIndexFilter(e.target.value)}
-        className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-card-bg)] px-3 py-2.5 text-sm text-[var(--color-text)] outline-none transition-all duration-200 focus:border-[var(--color-brand-blue)] focus:ring-2 focus:ring-[var(--color-brand-blue)]/20"
+        className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-card-bg)] px-3 py-2.5 text-sm text-[var(--color-text)] outline-none transition-all duration-200 focus:border-[var(--color-brand-blue)] focus:ring-2 focus:ring-[var(--color-brand-blue)]/20  text-[var(--color-text-primary)]
+placeholder:text-[var(--color-text-muted)]
+placeholder:opacity-100"
       >
         <option value="all">All Pages</option>
         <option value="indexable">Indexable</option>
@@ -1006,7 +1012,9 @@ const handleKeywordsChange = (value: string) => {
       <select
         value={canonicalFilter}
         onChange={(e) => setCanonicalFilter(e.target.value)}
-        className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-card-bg)] px-3 py-2.5 text-sm text-[var(--color-text)] outline-none transition-all duration-200 focus:border-[var(--color-brand-blue)] focus:ring-2 focus:ring-[var(--color-brand-blue)]/20"
+        className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-card-bg)] px-3 py-2.5 text-sm text-[var(--color-text)] outline-none transition-all duration-200 focus:border-[var(--color-brand-blue)] focus:ring-2 focus:ring-[var(--color-brand-blue)]/20  text-[var(--color-text-primary)]
+placeholder:text-[var(--color-text-muted)]
+placeholder:opacity-100"
       >
         <option value="all">All</option>
         <option value="enabled">Enabled</option>
@@ -1021,7 +1029,9 @@ const handleKeywordsChange = (value: string) => {
       <select
         value={schemaFilter}
         onChange={(e) => setSchemaFilter(e.target.value)}
-        className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-card-bg)] px-3 py-2.5 text-sm text-[var(--color-text)] outline-none transition-all duration-200 focus:border-[var(--color-brand-blue)] focus:ring-2 focus:ring-[var(--color-brand-blue)]/20"
+        className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-card-bg)] px-3 py-2.5 text-sm text-[var(--color-text)] outline-none transition-all duration-200 focus:border-[var(--color-brand-blue)] focus:ring-2 focus:ring-[var(--color-brand-blue)]/20  text-[var(--color-text-primary)]
+placeholder:text-[var(--color-text-muted)]
+placeholder:opacity-100"
       >
         <option value="all">All</option>
         <option value="enabled">Enabled</option>
@@ -1042,7 +1052,9 @@ const handleKeywordsChange = (value: string) => {
           setCanonicalFilter('all');
           setSchemaFilter('all');
         }}
-        className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-card-bg)] px-4 py-2.5 text-sm font-medium text-[var(--color-text)] transition-all duration-200 hover:bg-[var(--color-brand-blue-soft)] hover:border-[var(--color-brand-blue)] hover:text-[var(--color-brand-blue)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-blue)]/20"
+        className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-card-bg)] px-4 py-2.5 text-sm font-medium text-[var(--color-text)] transition-all duration-200 hover:bg-[var(--color-brand-blue-soft)] hover:border-[var(--color-brand-blue)] hover:text-[var(--color-brand-blue)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-blue)]/20  text-[var(--color-text-primary)]
+placeholder:text-[var(--color-text-muted)]
+placeholder:opacity-100"
       >
         <RotateCcw className="h-4 w-4" />
         Reset Filters
