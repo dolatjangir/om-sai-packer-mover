@@ -1,6 +1,32 @@
 "use client"
+import Link from 'next/link';
 import React from 'react';
-
+export const navServices = [
+  {
+    title: "Residential Moving",
+    href: "/services/residental-moving",
+  },
+  {
+    title: "Office Relocation",
+    href: "/services/office-relocation",
+  },
+  {
+    title: "Storage Solutions",
+    href: "/services/storage-solutions",
+  },
+  {
+    title: "Long-Distance Moves",
+    href: "/services/long-distance-moves",
+  },
+  {
+    title: "Packing Services",
+    href: "/services/packing-services",
+  },
+  {
+    title: "Vehicle Shipping",
+    href: "/services/vehicle-shipping",
+  },
+];
 export default function PackersMoversFooter() {
   return (
     <div className=" bg-white  flex items-center justify-center font-sans overflow-hidden">
@@ -94,39 +120,45 @@ export default function PackersMoversFooter() {
               <h3 className="text-[#9bf00b] font-bold text-lg mb-5">1. QUICK LINKS</h3>
               <ul className="space-y-3 text-sm">
                 {[
-                  { name: 'Home', icon: 'M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M9 22V12h6v10' },
-                  { name: 'About Us', icon: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z M12 8v4 M12 16h.01' },
-                  { name: 'Our Services', icon: 'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5' },
-                  { name: 'Tracking', icon: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z' },
-                  { name: 'Contact', icon: 'M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z' },
-                  { name: 'FAQs', icon: 'M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3 M12 17h.01 M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z' },
-                  { name: 'Blog', icon: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M16 13H8 M16 17H8 M10 9H8' }
+                  { name: 'Home', icon: 'M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M9 22V12h6v10', href:"/" },
+                  { name: 'About Us', icon: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z M12 8v4 M12 16h.01', href:"/company/about-us" },
+                  { name: 'Our Services', icon: 'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5', href:"/all-services" },
+                  { name: 'Careers', icon: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z', href:"/company/careers" },
+                  { name: 'Contact', icon: 'M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z', href:"/company/contact-us" },
+                  { name: 'FAQs', icon: 'M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3 M12 17h.01 M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z', href:"/resources/faq" },
+                  { name: 'Blog', icon: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M16 13H8 M16 17H8 M10 9H8', href:"/resources/blogs" }
                 ].map((link, idx) => (
                   <li key={idx}>
-                    <a href="#" className="flex items-center gap-2 hover:text-[#9bf00b] transition-colors group">
+                    <Link href={link.href} className="flex items-center gap-2 hover:text-[#9bf00b] transition-colors group">
                       <svg className="w-4 h-4 text-[#9bf00b] group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <path d={link.icon}></path>
                       </svg>
                       {link.name}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* 2. OUR SERVICES */}
-            <div>
-              <h3 className="text-[#9bf00b] font-bold text-lg mb-5">2. OUR SERVICES</h3>
-              <ul className="space-y-3 text-sm">
-                {['Home Shifting', 'Office Relocation', 'Local Moving', 'International Moving', 'Car Transportation', 'Storage Solutions', 'Warehouse Services'].map((service, idx) => (
-                  <li key={idx}>
-                    <a href="#" className="hover:text-[#9bf00b] transition-colors block">
-                      {service}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        {/* 2. OUR SERVICES */}
+<div>
+  <h3 className="text-lime-400 font-bold text-lg mb-5">
+    2. OUR SERVICES
+  </h3>
+
+  <ul className="space-y-3 text-sm">
+    {navServices.map((service) => (
+      <li key={service.title}>
+        <Link
+          href={service.href}
+          className="text-gray-300 hover:text-lime-400 transition-colors duration-300 block"
+        >
+          {service.title}
+        </Link>
+      </li>
+    ))}
+  </ul>
+</div>
 
             {/* 3. OUR NETWORK */}
             <div>

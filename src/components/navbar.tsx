@@ -298,7 +298,7 @@ const getDashboardPath = () => {
 
             {/* Right side: phone + CTA */}
             <div className="hidden lg:flex items-center gap-5">
-              <a href="tel:+18005551234" className="flex items-center gap-2 text-sm font-semibold text-white">
+              <a href="tel:+91 9694666677" className="flex items-center gap-2 text-sm font-semibold text-white">
                 <Phone className="w-4 h-4" style={{ color: "#84cc16" }} />
                 <span className={`${scrolled ? 'text-blue-900' : 'text-white'}`}>
                 +91 9694666677
