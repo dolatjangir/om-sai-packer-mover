@@ -72,7 +72,7 @@ const OmSaiLogisticsPage: React.FC = () => {
         {/* Main Title */}
         <div className="text-center mb-10 md:mb-14">
           <h1 className="text-2xl lg:text-4xl font-extrabold text-blue-900 uppercase tracking-tight">
-            <span className='text-lime-600'>OM SAI MOVER PACKER</span> : <span className="font-semibold">Professional Logistics Solutions</span>
+            <span className='text-lime-600'>OM SAI PACKER MOVER</span> : <span className="font-semibold">Professional Logistics Solutions</span>
           </h1>
         </div>
 

@@ -260,7 +260,7 @@ export default function PackersMoversFooter() {
 
           {/* Bottom Bar: Copyright & Legal */}
           <div className="pt-6 mt-2 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-xs text-slate-400 gap-4">
-            <p>© 2024 <span className='font-extrabold'>OM SAI PACKER & MOVER</span> Relocations. All Rights Reserved.</p>
+            <p>© 2026 <span className='font-extrabold'>OM SAI PACKER & MOVER</span> Relocations. All Rights Reserved.</p>
             <div className="flex gap-4">
               <a href="#" className="hover:text-[#9bf00b] transition-colors">Terms of Service</a>
               <span>|</span>

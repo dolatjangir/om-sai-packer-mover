@@ -11,7 +11,7 @@ import OmSaiLogisticsPage from './services';
 
 const FEATURES = [
   {
-    title: '5000+ Successful Moves',
+    title: '3398+ Successful Moves',
     desc: 'Trusted by families and businesses across the country to relocate safely, on time, every time.',
     icon: (
       <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z" />
@@ -41,27 +41,115 @@ const FEATURES = [
 ];
 
 interface Mover {
+  id: number;
   name: string;
-  years: number;
-  rating: number;
-  reviews: number;
-  tags: string[];
+  type: string;
+  location: string;
+  subtitle: string;
+  clientType: string;
   price: number;
-  image:string;
-  subtitle:string;
-  status:string;
+  image: string;
+  status: string;
   verified: boolean;
 }
 
 const movers: Mover[] = [
-  { name: "Summit Packers Co.", years: 12, rating: 4.9, reviews: 842, tags: ["Residential", "Long-distance"], price: 1189, verified: true, image:"/first.webp",subtitle:"this is a good mover packer in jaipur",status:"" },
-  { name: "BlueLine Movers", years: 8, rating: 4.8, reviews: 613, tags: ["Office", "Storage"], price: 2179, verified: true, image:"/img1.avif",subtitle:"this is a good mover packer in jaipur",status:"cancelled" },
-  { name: "LimeCrate Relocations", years: 6, rating: 4.7, reviews: 401, tags: ["Piano", "Fragile items"], price: 3495, verified: false, image:"/second.webp",subtitle:"this is a good mover packer in jaipur",status:"pending" },
-  { name: "Anchor Moving Group", years: 15, rating: 5.0, reviews: 1204, tags: ["Residential", "Office"], price: 2199, verified: true, image:"/third.webp",subtitle:"this is a good mover packer in jaipur",status:"tommorow" },
-  { name: "Swift Pack & Ship", years: 4, rating: 4.6, reviews: 288, tags: ["Long-distance", "Storage"], price: 1174, verified: false, image:"/four.avif",subtitle:"this is a good mover packer in jaipur",status:"" },
-  { name: "Golden State Haulers", years: 10, rating: 4.8, reviews: 567, tags: ["Residential", "Fragile items"], price: 894, verified: true, image:"/family-worker-img.png",subtitle:"this is a good mover packer in jaipur",status:"work is done" },
-  { name: "Metro Pack Pros", years: 7, rating: 4.7, reviews: 349, tags: ["Office", "Long-distance"], price: 1899, verified: false, image:"/img3.webp",subtitle:"this is a good mover packer in jaipur",status:"packing is start" },
-  { name: "Evergreen Movers", years: 9, rating: 4.9, reviews: 721, tags: ["Residential", "Storage"], price: 2492, verified: true, image:"/img2.avif",subtitle:"this is a good mover packer in jaipur",status:"moving is in 15 mints" },
+  {
+    id: 1,
+    name: "2BHK Home Relocation",
+    type: "Home Shifting",
+    location: "Vaishali Nagar, Jaipur",
+    subtitle: "Complete household packing, loading and safe transportation.",
+    clientType: "Residential Customer",
+    price: 1189,
+    verified: true,
+    image: "/first.webp",
+    status: "Successfully Moved",
+  },
+  {
+    id: 2,
+    name: "Office Relocation Project",
+    type: "Office Shifting",
+    location: "C-Scheme, Jaipur",
+    subtitle: "Office furniture, equipment and workstation relocation.",
+    clientType: "Corporate Client",
+    price: 2179,
+    verified: true,
+    image: "/img1.avif",
+    status: "Successfully Moved",
+  },
+  {
+    id: 3,
+    name: "Premium Furniture Moving",
+    type: "Furniture Relocation",
+    location: "Malviya Nagar, Jaipur",
+    subtitle: "Careful packing and transportation of valuable furniture.",
+    clientType: "Residential Customer",
+    price: 3495,
+    verified: true,
+    image: "/second.webp",
+    status: "Successfully Moved",
+  },
+  {
+    id: 4,
+    name: "Complete Home Shifting",
+    type: "Home Shifting",
+    location: "Mansarovar, Jaipur",
+    subtitle: "End-to-end household packing and relocation service.",
+    clientType: "Residential Customer",
+    price: 2199,
+    verified: true,
+    image: "/third.webp",
+    status: "Successfully Moved",
+  },
+  {
+    id: 5,
+    name: "Long Distance Relocation",
+    type: "Intercity Moving",
+    location: "Jagatpura, Jaipur",
+    subtitle: "Professional packing and transportation for relocation.",
+    clientType: "Residential Customer",
+    price: 1174,
+    verified: true,
+    image: "/four.avif",
+    status: "Successfully Moved",
+  },
+  {
+    id: 6,
+    name: "Family Home Relocation",
+    type: "Home Shifting",
+    location: "Pratap Nagar, Jaipur",
+    subtitle: "Safe handling and transportation of household belongings.",
+    clientType: "Family Customer",
+    price: 894,
+    verified: true,
+    image: "/family-worker-img.png",
+    status: "Successfully Moved",
+  },
+  {
+    id: 7,
+    name: "Household Packing Project",
+    type: "Packing Services",
+    location: "Raja Park, Jaipur",
+    subtitle: "Professional packing and secure handling of household goods.",
+    clientType: "Residential Customer",
+    price: 1899,
+    verified: true,
+    image: "/img3.webp",
+    status: "Successfully Moved",
+  },
+  {
+    id: 8,
+    name: "Complete Relocation Service",
+    type: "Domestic Relocation",
+    location: "Bani Park, Jaipur",
+    subtitle: "Complete relocation with packing and transportation.",
+    clientType: "Residential Customer",
+    price: 2492,
+    verified: true,
+    image: "/img2.avif",
+    status: "Successfully Moved",
+  },
 ];
 export default function HomePage() {
     const CARD_WIDTH = 264;
@@ -173,7 +261,7 @@ export default function HomePage() {
  
           {/* Stat pill, overlapping the image bottom-left */}
           <div className="absolute -bottom-5 left-4 sm:left-6 bg-white rounded-xl shadow-xl px-5 py-3 flex items-center gap-3 border border-gray-100">
-            <span className="text-2xl md:text-3xl font-black text-blue-950">10+</span>
+            <span className="text-2xl md:text-3xl font-black text-blue-950">5+</span>
             <span className="text-xs md:text-sm font-semibold text-gray-500 leading-tight">
               Years of<br />Trusted Service
             </span>

@@ -15,12 +15,60 @@ interface Route {
 }
 
 const routes: Route[] = [
-  { from: "Vaishali Nagar", to: "Sodala", distance: "5 km", duration: "15 mins", price: 150, popular: true, image: "/img1.avif" },
-  { from: "Malviya Nagar", to: "C-Scheme", distance: "8 km", duration: "25 mins", price: 200, popular: false, image: "/img2.avif" },
-  { from: "Mansarovar", to: "Raja Park", distance: "12 km", duration: "35 mins", price: 280, popular: true, image: "/img3.webp" },
-  { from: "Jagatpura", to: "Sindhi Camp", distance: "14 km", duration: "40 mins", price: 320, popular: false, image: "/img4.webp" },
-  { from: "Bapu Nagar", to: "Vidyadhar Nagar", distance: "9 km", duration: "30 mins", price: 220, popular: false, image: "/parcels.png" },
-  { from: "Sitapura", to: "Vaishali Nagar", distance: "22 km", duration: "55 mins", price: 450, popular: false, image: "/img6.webp" },
+  {
+    from: "Vaishali Nagar",
+    to: "Sodala",
+    distance: "5.6 km",
+    duration: "15 mins",
+    price: 500,
+    popular: true,
+    image: "/img1.avif"
+  },
+  {
+    from: "Malviya Nagar",
+    to: "C-Scheme",
+    distance: "9.5 km",
+    duration: "25 mins",
+    price: 700,
+    popular: false,
+    image: "/img2.avif"
+  },
+  {
+    from: "Mansarovar",
+    to: "Raja Park",
+    distance: "13.2 km",
+    duration: "35 mins",
+    price: 900,
+    popular: true,
+    image: "/img3.webp"
+  },
+  {
+    from: "Jagatpura",
+    to: "Sindhi Camp",
+    distance: "16.9 km",
+    duration: "40 mins",
+    price: 1100,
+    popular: false,
+    image: "/img4.webp"
+  },
+  {
+    from: "Bapu Nagar",
+    to: "Vidyadhar Nagar",
+    distance: "9.1 km",
+    duration: "30 mins",
+    price: 700,
+    popular: false,
+    image: "/parcels.png"
+  },
+  {
+    from: "Sitapura",
+    to: "Vaishali Nagar",
+    distance: "19.4 km",
+    duration: "55 mins",
+    price: 1300,
+    popular: false,
+    image: "/img6.webp"
+  },
 ];
 
 

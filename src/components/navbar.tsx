@@ -74,7 +74,7 @@ const navCompany = [
 
 const greetings = [
   "👋 Welcome! Get a free moving quote in minutes",
-  "⭐ Rated 4.9/5 by 12,000+ happy customers",
+  "⭐ Rated 4.9/5 by 3,400+ happy customers",
   "📦 Licensed, bonded & insured movers nationwide",
   "🕑 24/7 dedicated customer support",
 ];
