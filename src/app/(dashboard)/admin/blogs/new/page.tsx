@@ -110,7 +110,7 @@ useEffect(() => {
             </svg>
           </Link>
           <div>
-            <h1 className="text-[var(--section-title-size)] font-bold text-[var(--color-text-primary)]">
+            <h1 className="text-[var(--section-title-size)] font-bold text-blue-400">
               Create New Blog
             </h1>
             <p className="text-[var(--color-text-muted)] mt-1">
