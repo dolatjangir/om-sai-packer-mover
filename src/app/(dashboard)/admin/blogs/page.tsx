@@ -3,9 +3,6 @@ import Link from 'next/link';
 import { BlogActions } from './blog-actions';
 import { prisma } from '../../../../../lib/prisma';
 
-
-
-
 export const dynamic = 'force-dynamic';
 
 export default async function BlogDashboard() {
@@ -42,7 +39,7 @@ export default async function BlogDashboard() {
             </p>
           </div>
           <Link
-            href="/admin-dashboard/blogs/new"
+            href="/admin/blogs/new"
             className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--color-primary)] text-white rounded-xl font-medium hover:bg-[var(--color-primary-hover)] transition-all shadow-[var(--shadow-btn-primary)] hover:shadow-[var(--shadow-btn-primary-hover)]"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -143,7 +140,7 @@ export default async function BlogDashboard() {
             <h3 className="text-lg font-semibold text-[var(--color-text-primary)]">No blogs yet</h3>
             <p className="text-[var(--color-text-muted)] mt-1 mb-4">Create your first blog post to get started</p>
             <Link
-              href="/admin-dashboard/blogs/new"
+              href="/admin/blogs/new"
               className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--color-primary)] text-white rounded-lg font-medium hover:bg-[var(--color-primary-hover)] transition-colors"
             >
               Create Blog

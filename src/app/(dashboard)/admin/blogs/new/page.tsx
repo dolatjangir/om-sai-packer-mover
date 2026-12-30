@@ -82,7 +82,7 @@ useEffect(() => {
 
       const data = await res.json();
       if (data.success) {
-        router.push('/admin-dashboard/blogs');
+        router.push('/admin/blogs');
         router.refresh();
       } else {
         alert(data.error || 'Failed to create blog');
@@ -101,7 +101,7 @@ useEffect(() => {
         {/* Header */}
         <div className="flex items-center gap-4 mb-8">
           <Link
-            href="admin-dashboard/blogs"
+            href="/admin/blogs"
             className="p-2 rounded-lg text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-white transition-all"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
