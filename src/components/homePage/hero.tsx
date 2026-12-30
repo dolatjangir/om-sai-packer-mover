@@ -89,7 +89,7 @@ const [quickForm, setQuickForm] = useState({
   phone: "",
   name: "",
   date: "",
-  homeSize: "Studio",
+  homeSize: "1RK",
 });
 
 const [isSubmitting, setIsSubmitting] = useState(false);
@@ -138,7 +138,7 @@ const handleQuickSubmit = async () => {
     }
 
     setSuccess(true);
-    setQuickForm({ from: "", to: "", phone: "", name: "", date: "", homeSize: "Studio" });
+    setQuickForm({ from: "", to: "", phone: "", name: "", date: "", homeSize: "1RK" });
     
     // Optional: redirect to full get-a-quote page or show success
     setTimeout(() => setSuccess(false), 5000);
@@ -383,7 +383,7 @@ const handleQuickSubmit = async () => {
   onChange={(e) => setQuickForm({ ...quickForm, homeSize: e.target.value })}
   className="w-full text-sm text-gray-800 outline-none bg-transparent"
 >
-  <option>Studio</option>
+  <option>1Rk</option>
   <option>1 bhk</option>
   <option>2 bhk</option>
   <option>3+ bhk</option>

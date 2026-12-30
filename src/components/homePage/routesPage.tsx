@@ -20,7 +20,7 @@ const routes: Route[] = [
     to: "Sodala",
     distance: "5.6 km",
     duration: "15 mins",
-    price: 500,
+    price: 1100,
     popular: true,
     image: "/img1.avif"
   },
@@ -29,7 +29,7 @@ const routes: Route[] = [
     to: "C-Scheme",
     distance: "9.5 km",
     duration: "25 mins",
-    price: 700,
+    price: 1200,
     popular: false,
     image: "/img2.avif"
   },
@@ -38,7 +38,7 @@ const routes: Route[] = [
     to: "Raja Park",
     distance: "13.2 km",
     duration: "35 mins",
-    price: 900,
+    price: 1400,
     popular: true,
     image: "/img3.webp"
   },
@@ -47,7 +47,7 @@ const routes: Route[] = [
     to: "Sindhi Camp",
     distance: "16.9 km",
     duration: "40 mins",
-    price: 1100,
+    price: 1700,
     popular: false,
     image: "/img4.webp"
   },
@@ -56,7 +56,7 @@ const routes: Route[] = [
     to: "Vidyadhar Nagar",
     distance: "9.1 km",
     duration: "30 mins",
-    price: 700,
+    price: 1200,
     popular: false,
     image: "/parcels.png"
   },
@@ -65,7 +65,7 @@ const routes: Route[] = [
     to: "Vaishali Nagar",
     distance: "19.4 km",
     duration: "55 mins",
-    price: 1300,
+    price: 2100,
     popular: false,
     image: "/img6.webp"
   },
@@ -85,12 +85,12 @@ export default function RoutesPage() {
         Popular relocation<span className="text-blue-800">  routes</span>   
         </h2>
       </div>
-      <a
+      {/* <a
         href="#"
         className="text-sm font-bold text-blue-700 hover:text-blue-800 flex items-center gap-1"
       >
         View all routes <ArrowRight className="w-3.5 h-3.5" />
-      </a>
+      </a> */}
     </div>
 
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
